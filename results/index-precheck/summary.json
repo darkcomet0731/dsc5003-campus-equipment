@@ -1,0 +1,163 @@
+{
+  "scope": "A independent index precheck, not D final scale evaluation",
+  "seed": 20261117,
+  "anchor_utc": "2026-11-17T00:00:00+00:00",
+  "postgres": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+  "python": "3.11.3",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu_logical_count": 24,
+  "warmups": 5,
+  "repeats": 30,
+  "p95_method": "nearest rank, ceil(0.95*N)",
+  "timing": "psycopg execute+fetch round trip milliseconds; no HTTP; warm cache; prepare=False",
+  "write_timing": "100 inserts; excludes BEGIN, COMMIT/ROLLBACK; each batch is rolled back",
+  "queries": {
+    "availability": "SELECT u.unit_id,u.asset_code,t.name,t.model\n    FROM equipment_units u JOIN equipment_types t ON t.type_id=u.type_id\n    WHERE u.status='ACTIVE' AND NOT EXISTS (\n        SELECT 1 FROM reservations r WHERE r.unit_id=u.unit_id\n        AND r.status IN ('RESERVED','BORROWED') AND r.start_at < %s AND r.end_at > %s)\n    ORDER BY u.unit_id",
+    "student_history": "SELECT r.reservation_id,r.start_at,r.end_at,r.status,u.asset_code,\n    t.name,l.picked_up_at,l.returned_at FROM reservations r\n    JOIN equipment_units u ON u.unit_id=r.unit_id\n    JOIN equipment_types t ON t.type_id=u.type_id\n    LEFT JOIN loans l ON l.reservation_id=r.reservation_id\n    WHERE r.borrower_id=%s ORDER BY r.start_at DESC,r.reservation_id DESC LIMIT 20",
+    "monthly_counts": "SELECT date_trunc('month',r.start_at AT TIME ZONE 'Asia/Shanghai') AS month,\n    count(*) FROM reservations r WHERE r.status <> 'CANCELLED'\n    AND r.start_at >= %s AND r.start_at < %s GROUP BY month ORDER BY month"
+  },
+  "params": {
+    "availability": [
+      "2026-11-18 10:30:00+00:00",
+      "2026-11-18 09:30:00+00:00"
+    ],
+    "student_history": [
+      17
+    ],
+    "monthly_counts": [
+      "2026-07-20 00:00:00+00:00",
+      "2026-12-02 00:00:00+00:00"
+    ]
+  },
+  "configurations": {
+    "baseline": {
+      "counts": {
+        "users": 101,
+        "categories": 2,
+        "equipment_types": 4,
+        "equipment_units": 100,
+        "reservations": 10000,
+        "loans": 6000,
+        "maintenance_records": 0
+      },
+      "index_bytes_before_write": {
+        "categories_pkey": 16384,
+        "equipment_types_pkey": 16384,
+        "equipment_units_pkey": 16384,
+        "loans_pkey": 155648,
+        "maintenance_records_pkey": 8192,
+        "reservations_pkey": 245760,
+        "uq_categories_name": 16384,
+        "uq_equipment_units_asset_code": 16384,
+        "uq_loans_reservation": 155648,
+        "uq_users_email": 16384,
+        "users_pkey": 16384
+      },
+      "measurements": {
+        "availability": {
+          "median_ms": 2.02075,
+          "p95_ms": 3.1575,
+          "rows": 50,
+          "result_sha256": "3aa6bfe55139e6d83ae79d2b9c0719a601377cba19c67c3c60ef5ae4e1b30f2a",
+          "indexes_used": [],
+          "explain_execution_ms": 1.664
+        },
+        "student_history": {
+          "median_ms": 3.0993500000000003,
+          "p95_ms": 4.2932,
+          "rows": 20,
+          "result_sha256": "5012db1dc115d4022c5bf61d341078508edb21018490555abf20e66f4b5f07b0",
+          "indexes_used": [
+            "equipment_types_pkey"
+          ],
+          "explain_execution_ms": 2.848
+        },
+        "monthly_counts": {
+          "median_ms": 2.34345,
+          "p95_ms": 4.3573,
+          "rows": 5,
+          "result_sha256": "dc6bbf4cbf313c1241cb8fdb4b307a52262d4829b5f22184e7df60556a30077f",
+          "indexes_used": [],
+          "explain_execution_ms": 2.622
+        },
+        "insert_100_rows_rollback": {
+          "median_ms": 2.3859,
+          "p95_ms": 2.909
+        }
+      }
+    },
+    "candidate_indexes": {
+      "counts": {
+        "users": 101,
+        "categories": 2,
+        "equipment_types": 4,
+        "equipment_units": 100,
+        "reservations": 10000,
+        "loans": 6000,
+        "maintenance_records": 0
+      },
+      "index_bytes_before_write": {
+        "categories_pkey": 16384,
+        "equipment_types_pkey": 16384,
+        "equipment_units_pkey": 16384,
+        "idx_equipment_units_type": 16384,
+        "idx_maintenance_records_open_unit": 8192,
+        "idx_reservations_borrower_start": 278528,
+        "idx_reservations_unit_active_start": 57344,
+        "loans_pkey": 155648,
+        "maintenance_records_pkey": 8192,
+        "reservations_pkey": 245760,
+        "uq_categories_name": 16384,
+        "uq_equipment_units_asset_code": 16384,
+        "uq_loans_reservation": 155648,
+        "uq_users_email": 16384,
+        "users_pkey": 16384
+      },
+      "measurements": {
+        "availability": {
+          "median_ms": 0.26555,
+          "p95_ms": 0.3645,
+          "rows": 50,
+          "result_sha256": "3aa6bfe55139e6d83ae79d2b9c0719a601377cba19c67c3c60ef5ae4e1b30f2a",
+          "indexes_used": [
+            "equipment_types_pkey",
+            "idx_reservations_unit_active_start"
+          ],
+          "explain_execution_ms": 0.072
+        },
+        "student_history": {
+          "median_ms": 0.32425000000000004,
+          "p95_ms": 0.3735,
+          "rows": 20,
+          "result_sha256": "5012db1dc115d4022c5bf61d341078508edb21018490555abf20e66f4b5f07b0",
+          "indexes_used": [
+            "equipment_units_pkey",
+            "idx_reservations_borrower_start",
+            "uq_loans_reservation"
+          ],
+          "explain_execution_ms": 0.059
+        },
+        "monthly_counts": {
+          "median_ms": 2.3583,
+          "p95_ms": 2.8695,
+          "rows": 5,
+          "result_sha256": "dc6bbf4cbf313c1241cb8fdb4b307a52262d4829b5f22184e7df60556a30077f",
+          "indexes_used": [],
+          "explain_execution_ms": 2.377
+        },
+        "insert_100_rows_rollback": {
+          "median_ms": 3.15595,
+          "p95_ms": 4.6153
+        }
+      }
+    }
+  },
+  "query_results_equal": true,
+  "limitations": [
+    "one synthetic dataset",
+    "one parameter set per query",
+    "warm cache only",
+    "not a hardware-isolated benchmark",
+    "D joint decision and three-scale experiment pending"
+  ]
+}

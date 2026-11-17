@@ -1,0 +1,5 @@
+[
+  {"name": "演示学生甲", "email": "student.a@example.invalid", "role": "STUDENT", "password": "StudentA_DSC5003!2026"},
+  {"name": "演示学生乙", "email": "student.b@example.invalid", "role": "STUDENT", "password": "StudentB_DSC5003!2026"},
+  {"name": "演示管理员", "email": "admin@example.invalid", "role": "ADMIN", "password": "Admin_DSC5003!2026"}
+]

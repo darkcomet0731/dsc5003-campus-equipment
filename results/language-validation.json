@@ -1,0 +1,23 @@
+{
+  "package_revision": "1.2",
+  "english_markdown_tables": 23,
+  "dictionary_columns": 36,
+  "unchanged_python_logic_files": 27,
+  "unchanged_executable_sql_files": 6,
+  "english_python_comment_lines": 16,
+  "drawio": [
+    {
+      "page": "01 Conceptual ER",
+      "vertices": 71,
+      "edges": 45
+    },
+    {
+      "page": "02 Relational Schema",
+      "vertices": 53,
+      "edges": 9
+    }
+  ],
+  "desktop_changes_since_baseline": [],
+  "drawio_client_import_tested": true,
+  "drawio_client_check": "Desktop CLI source import and export; PDF rendered and visually checked."
+}

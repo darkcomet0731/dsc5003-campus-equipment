@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-18T00:13:18.589838+08:00",
+  "user_modified_docs": [
+    "README.md",
+    "docs/a-completion-audit.md",
+    "docs/course-conformance.md",
+    "docs/db-design.md",
+    "docs/handoff-to-b.md"
+  ],
+  "user_removed_docs": [
+    "docs/.md",
+    "docs/er-drawing-guide.md"
+  ],
+  "corrections": [
+    "Repair Markdown table delimiter",
+    "Repair heading",
+    "Move notation inline and remove deleted-guide reference"
+  ],
+  "python_files_unchanged": 28,
+  "sql_files_unchanged": 6,
+  "diagram_exports_unchanged": true,
+  "english_markdown_tables": 23,
+  "runtime_tests_rerun": false,
+  "test_evidence": "results/pytest-language.xml; 62 passed on 2026-11-17",
+  "remote_repository_configured": false
+}

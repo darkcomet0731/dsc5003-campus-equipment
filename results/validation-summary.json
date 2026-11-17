@@ -1,0 +1,61 @@
+{
+  "module": "DSC5003 A database and equipment handoff",
+  "version": "1.0.0",
+  "timestamp": "2026-11-17T19:23:19.163531+08:00",
+  "python": "3.11.3",
+  "database": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+  "isolation": "READ COMMITTED",
+  "pytest": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 62,
+    "duration_seconds": 9.812
+  },
+  "verified": [
+    "7 SQLAlchemy models, 36 fields, 9 foreign keys match native PostgreSQL",
+    "3 real Argon2id demo accounts and JWT Bearer login",
+    "role checks, pagination, literal location filtering and timezone boundaries",
+    "maintenance/retirement guards and atomic state changes",
+    "2 concurrent maintenance requests: exactly one success",
+    "independent-session lock waits observed in pg_stat_activity",
+    "fresh snapshot and ORM refresh after waiting for equipment row lock",
+    "rollback after SQL flush and failure only raised at COMMIT",
+    "fresh database CLI, safe refusal to overwrite, existing demo hash upgrade",
+    "prepared SQL examples, 4 optional indexes, actual TCP HTTP Uvicorn flow",
+    "13 native database rejection cases",
+    "all 6 admin write entry points reject students",
+    "concurrent close: exactly one success",
+    "index precheck: 10000 reservations; 6 plans; 240 raw timed trials; result equality"
+  ],
+  "http_smoke_passed": true,
+  "warnings": [
+    "Starlette emits a deprecation notice for its httpx-based TestClient; pinned versions passed all tests."
+  ],
+  "not_tested": [
+    "Final B reservation/loan APIs",
+    "C frontend and D statistics integration",
+    "D final three-scale evaluation and joint index decision",
+    "Final report merge and actual video recording"
+  ],
+  "package_revision": "1.2",
+  "index_precheck": "results/index-precheck/summary.json",
+  "language_revision": {
+    "timestamp": "2026-11-17T23:22:20.420869+08:00",
+    "description": "English diagrams, documentation tables and concise code comments",
+    "pytest": {
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 62,
+      "duration_seconds": 8.818
+    },
+    "pytest_result": "results/pytest-language.xml",
+    "language_validation": "results/language-validation.json",
+    "diagram_validation": "results/diagram-validation.json",
+    "gitignore_validation": "results/gitignore-validation.json"
+  },
+  "diagram_cleanup": "results/diagram-cleanup.json"
+}

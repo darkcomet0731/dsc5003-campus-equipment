@@ -1,4 +1,6 @@
 # DSC5003：A 数据库与设备管理模块交付
+
+小组仓库：https://github.com/darkcomet0731/dsc5003-campus-equipment。协作步骤见 [Git 交接说明](docs/git-handoff-guide.md)。
 2026-11-17。按 B 已确认的技术约定实现：FastAPI、SQLAlchemy 2.x 同步 Session、PostgreSQL、READ COMMITTED、设备实物行锁、JWT Bearer、Argon2id。
 本包已按完整 A1-A6 复核，独立开发交付已齐；B/C/D 联调、最终索引决策、报告合并和 C 统筹的录屏仍待完成。完整状态见 **docs/a-completion-audit.md**。本包可以独立启动、登录演示账号并运行设备管理接口。B 接入后继续实现预约、取消、领取和归还；这些业务接口不包含在 A 的交付范围内。
 

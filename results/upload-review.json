@@ -22,5 +22,7 @@
   "english_markdown_tables": 23,
   "runtime_tests_rerun": false,
   "test_evidence": "results/pytest-language.xml; 62 passed on 2026-11-17",
-  "remote_repository_configured": false
+  "remote_repository_configured": true,
+  "repository_url": "https://github.com/darkcomet0731/dsc5003-campus-equipment",
+  "repository_visibility": "private"
 }

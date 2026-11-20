@@ -1,0 +1,16 @@
+{
+  "profile": "small",
+  "seed": 42,
+  "users": 100,
+  "types": 9,
+  "units": 20,
+  "reservations": 1000,
+  "loans": 767,
+  "maintenance": 1,
+  "overdue_expected": 147,
+  "checks": {
+    "slot_overlap": 0,
+    "borrowed_without_open_loan": 0,
+    "return_before_pickup": 0
+  }
+}

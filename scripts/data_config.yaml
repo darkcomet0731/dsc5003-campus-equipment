@@ -1,0 +1,31 @@
+# D3 数据生成配置 —— 三档规模
+# 用法: python scripts/generate_data.py --profile small|medium|large [--reset]
+
+seed: 42                      # 全局随机种子，同一种子重跑结果完全一致
+time_range: ["2026-01-01T00:00:00+08:00", "2026-06-30T00:00:00+08:00"]  # 预约时间窗
+
+profiles:
+  small:  {users: 100,   units: 20,  reservations: 1_000}
+  medium: {users: 1000,  units: 100, reservations: 10_000}
+  large:  {users: 5000,  units: 500, reservations: 100_000}
+
+# 预约状态分布（必须覆盖全部业务场景，总计 = 1.0）
+status_mix:
+  reserved:  0.15             # 未来时段的有效预约
+  borrowed:  0.15             # 其中按 overdue_ratio 造逾期（end_at 已过且未还）
+  returned:  0.60             # 已归还（带 loans 完整记录）
+  cancelled: 0.10             # 已取消（无 loans）
+
+overdue_ratio: 0.10           # borrowed 中构成逾期的比例（end_at 过去且未还）
+maintenance_ratio: 0.05       # 处于维护中的实物比例（维护实物不生成有效预约）
+
+locations: ["图书馆一楼服务台", "实验楼B栋204", "学生活动中心", "信息楼三层借还处", "体育馆器材室"]
+categories:
+  - {name: "影像设备", types: ["单反相机", "微单相机", "运动相机"]}
+  - {name: "音频设备", types: ["录音笔", "无线麦克风", "便携音箱"]}
+  - {name: "展示设备", types: ["投影仪", "激光笔", "翻页器"]}
+
+demo_accounts:                # 生成后可用于测试登录的账号（密码统一 demo123）
+  - {name: "演示管理员", email: "admin-demo@example.edu", role: "ADMIN"}
+  - {name: "演示学生甲", email: "student-demo@example.edu", role: "STUDENT"}
+  - {name: "演示学生乙", email: "student-demo2@example.edu", role: "STUDENT"}

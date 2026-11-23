@@ -7,6 +7,7 @@ from app.core.config import Settings, get_settings
 from app.core.database import DbSession, make_session_factory
 from app.core.errors import install_error_handlers
 from app.routers import auth_reference, equipment
+from app.routers import stats
 
 
 def create_app(settings: Settings | None = None, session_factory=None,
@@ -26,6 +27,7 @@ def create_app(settings: Settings | None = None, session_factory=None,
     app.state.session_factory = session_factory
     install_error_handlers(app)
     app.include_router(equipment.router)
+    app.include_router(stats.router)
     if include_auth_reference:
         app.include_router(auth_reference.router)
 

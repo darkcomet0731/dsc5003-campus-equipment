@@ -97,6 +97,13 @@ $env:DSC5003_DATA_DATABASE_URL = 'postgresql://dsc5003_app:YOUR_PASSWORD@127.0.0
 
 The generator uses a fixed seed. Run `--profile small --operational` on a freshly initialized fixture database to generate a history that passes all eight audit rules. The two fixtures are documented in [the statistics reconciliation](results/submission-validation/stats-reconciliation.json) and [the operational profile](results/stats/data-profile-small-operational.json).
 
+## Contributors
+
+- [Feng Zhihao](https://github.com/darkcomet0731): data model, schema, equipment management, and index benchmarking.
+- [Lei Nuo](https://github.com/LeoLei09): authentication, reservations, lending services, and concurrency tests.
+- [He Hongyu](https://github.com/miraeina): browser workflows, acceptance testing, and the equipment management demo.
+- [Wang Zeming](https://github.com/OLDSIX724): statistics definitions and endpoints, synthetic data, and metric checks.
+
 ## Final submission
 
 The [final release](https://github.com/darkcomet0731/dsc5003-campus-equipment/releases/tag/dsc5003-final) contains the complete submission ZIP and the video demonstration.

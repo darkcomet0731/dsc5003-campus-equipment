@@ -1,0 +1,8 @@
+metric,scope,value,checked_at,source
+monthly_reservations,2026-01,145,2026-11-18,口径SQL Q4a
+popular_type_top1,录音笔,124,2026-11-18,口径SQL Q4b
+popular_type_top2,运动相机,123,2026-11-18,口径SQL Q4b
+popular_type_top3,单反相机,113,2026-11-18,口径SQL Q4b
+popular_type_top4,便携音箱,109,2026-11-18,口径SQL Q4b
+popular_type_top5,微单相机,93,2026-11-18,口径SQL Q4b
+overdue_total,as_of_query_time,147,2026-11-18,口径SQL Q3 = 生成器overdue_expected

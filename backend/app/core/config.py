@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     jwt_access_token_expire_minutes: int = Field(default=60, ge=1, le=1440)
     db_lock_timeout_ms: int = Field(default=10000, ge=100, le=120000)
     db_statement_timeout_ms: int = Field(default=30000, ge=1000, le=300000)
+    cors_origins: list[str] = Field(default_factory=lambda: [
+        'http://localhost:5173', 'http://127.0.0.1:5173',
+    ])
 
     @field_validator('database_url')
     @classmethod

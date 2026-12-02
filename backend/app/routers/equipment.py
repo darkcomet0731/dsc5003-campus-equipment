@@ -6,7 +6,7 @@ from pydantic import AwareDatetime
 from app.core.database import DbSession
 from app.core.dependencies import CurrentAdmin, CurrentUser
 from app.models import UnitStatus
-from app.schemas.equipment import MaintenanceCreate, MaintenanceRead, Page, PositiveId
+from app.schemas.equipment import CategoryRead, MaintenanceCreate, MaintenanceRead, Page, PositiveId
 from app.schemas.equipment import TypeCreate, TypePatch, TypeRead, UnitCreate, UnitPatch, UnitRead
 from app.services import equipment as service
 
@@ -35,6 +35,11 @@ def get_unit(id: PositiveId, db: DbSession, user: CurrentUser):
     return service.get_unit(db, id)
 
 
+@router.get('/admin/equipment-categories', response_model=Page[CategoryRead])
+def list_categories(db: DbSession, admin: CurrentAdmin, page: PageNumber = 1, page_size: PageSize = 20):
+    return service.list_categories(db, page, page_size)
+
+
 @router.post('/admin/equipment-types', response_model=TypeRead, status_code=201)
 def create_type(data: TypeCreate, db: DbSession, admin: CurrentAdmin):
     return service.create_type(db, data)
@@ -58,6 +63,11 @@ def edit_unit(id: PositiveId, data: UnitPatch, db: DbSession, admin: CurrentAdmi
 @router.post('/admin/units/{id}/maintenance', response_model=MaintenanceRead, status_code=201)
 def start_maintenance(id: PositiveId, data: MaintenanceCreate, db: DbSession, admin: CurrentAdmin):
     return service.start_maintenance(db, id, data, admin.user_id)
+
+
+@router.get('/admin/units/{id}/maintenance/current', response_model=MaintenanceRead | None)
+def current_maintenance(id: PositiveId, db: DbSession, admin: CurrentAdmin):
+    return service.current_maintenance(db, id)
 
 
 @router.post('/admin/maintenance/{id}/close', response_model=MaintenanceRead)

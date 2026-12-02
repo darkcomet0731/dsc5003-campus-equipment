@@ -38,3 +38,12 @@ def get_current_admin(user: CurrentUser) -> User:
 
 
 CurrentAdmin = Annotated[User, Depends(get_current_admin)]
+
+
+def get_current_student(user: CurrentUser) -> User:
+    if user.role != UserRole.STUDENT:
+        raise AppError(403, 'FORBIDDEN', '仅学生可以创建预约')
+    return user
+
+
+CurrentStudent = Annotated[User, Depends(get_current_student)]

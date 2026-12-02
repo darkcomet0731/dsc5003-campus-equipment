@@ -164,6 +164,35 @@ def test_type_create_patch_and_nullable_description(client, auth):
     assert client.patch(f'/admin/equipment-types/{type_id}',headers=auth['admin'],json={}).status_code==422
 
 
+def test_categories_for_equipment_type_form(client, auth):
+    path = '/admin/equipment-categories'
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=auth['student']).status_code == 403
+    response = client.get(path, headers=auth['admin'], params={'page_size': 1})
+    assert response.status_code == 200, response.text
+    page = response.json()
+    assert page['total'] >= 1 and len(page['items']) == 1
+    assert page['items'][0]['category_id'] > 0
+    assert page['items'][0]['name']
+
+
+def test_current_maintenance_can_be_reloaded_and_closed(client, auth, fresh_unit):
+    path = f'/admin/units/{fresh_unit}/maintenance'
+    current = path + '/current'
+    assert client.get(current, headers=auth['student']).status_code == 403
+    assert client.get(current, headers=auth['admin']).json() is None
+    assert client.get('/admin/units/999999/maintenance/current', headers=auth['admin']).status_code == 404
+
+    started = client.post(path, headers=auth['admin'], json={'reason': 'Clean sensor'})
+    assert started.status_code == 201, started.text
+    reopened = client.get(current, headers=auth['admin'])
+    assert reopened.status_code == 200 and reopened.json() == started.json()
+    maintenance_id = reopened.json()['maintenance_id']
+    closed = client.post(f'/admin/maintenance/{maintenance_id}/close', headers=auth['admin'])
+    assert closed.status_code == 200, closed.text
+    assert client.get(current, headers=auth['admin']).json() is None
+
+
 def test_student_cannot_write_and_unknown_fk_rejected(client,auth,ids):
     data={'type_id':ids['types'][0],'asset_code':'NEW','location':'test'}
     assert client.post('/admin/units',headers=auth['student'],json=data).status_code==403

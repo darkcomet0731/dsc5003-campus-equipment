@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.models import Category, EquipmentType, EquipmentUnit, MaintenanceRecord, UnitStatus
-from app.schemas.equipment import MaintenanceCreate, MaintenanceRead, Page, TypeCreate, TypePatch, TypeRead
+from app.schemas.equipment import CategoryRead, MaintenanceCreate, MaintenanceRead, Page, TypeCreate, TypePatch, TypeRead
 from app.schemas.equipment import UnitCreate, UnitPatch, UnitRead
 from .availability import database_now, ensure_no_live_commitments, ensure_no_open_maintenance
 from .availability import lock_equipment_unit, reservation_overlap_exists, unreturned_loan_exists
@@ -31,6 +31,10 @@ def paginate(db: Session, statement, dto, page: int, page_size: int):
     total = db.execute(statement.with_only_columns(func.count(), maintain_column_froms=True)).scalar_one()
     items = db.execute(statement.order_by(statement.selected_columns[0]).offset((page-1)*page_size).limit(page_size)).mappings()
     return Page(items=[dto.model_validate(item) for item in items], total=total, page=page, page_size=page_size)
+
+
+def list_categories(db: Session, page: int, page_size: int):
+    return paginate(db, select(Category.category_id, Category.name), CategoryRead, page, page_size)
 
 
 def list_types(db: Session, page: int, page_size: int, category_id: int | None):
@@ -136,6 +140,17 @@ def start_maintenance(db: Session, unit_id: int, data: MaintenanceCreate, operat
     unit.status = UnitStatus.MAINTENANCE
     db.flush()
     return MaintenanceRead.model_validate(record)
+
+
+def current_maintenance(db: Session, unit_id: int) -> MaintenanceRead | None:
+    record = db.execute(select(MaintenanceRecord).where(
+        MaintenanceRecord.unit_id == unit_id, MaintenanceRecord.ended_at.is_(None)
+    )).scalar_one_or_none()
+    if record is not None:
+        return MaintenanceRead.model_validate(record)
+    if db.get(EquipmentUnit, unit_id) is None:
+        raise AppError(404, 'UNIT_NOT_FOUND', '设备实物不存在')
+    return None
 
 
 def close_maintenance(db: Session, maintenance_id: int) -> MaintenanceRead:

@@ -1,0 +1,94 @@
+{
+  "measured_at": "2026-12-02T07:16:28.709200+00:00",
+  "base_url": "http://127.0.0.1:8793",
+  "unit_id": 7,
+  "reservation_id": 8,
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/equipment-types",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/units",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/units/7/availability",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/admin/reservations/8/checkout",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/reservations/8/checkout",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/reservations/8/return",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/reservations/8/return",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/reservations/9/cancel",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/units/7/maintenance",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/maintenance/3/close",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/reservations/me",
+      "status": 200
+    }
+  ],
+  "passed": true
+}

@@ -1,10 +1,10 @@
-# 设备接口 v1.0
+# Equipment API v1.0
 
-基础地址示例：`http://127.0.0.1:8000`。可交互文档 `/docs`；完整机器可读合同见本目录 openapi.json。
+Example base URL: `http://127.0.0.1:8000`. Interactive documentation: `/docs`; see openapi.json in this directory for the complete machine-readable specification.
 
-除了 `/health` 与登录，以下查询也需要 JWT。请求头为 `Authorization: Bearer <access_token>`。编号使用 JSON 整数，时间返回带时区的 ISO 8601。
+Apart from `/health` and login, the queries below also require JWT. Use `Authorization: Bearer <access_token>`. IDs use JSON integers, and times are returned in ISO 8601 with a timezone.
 
-## 1. 路径、权限和响应
+## 1. Paths, Permissions and Responses
 
 | Method and path | Access | Success response |
 |---|---|---|
@@ -18,58 +18,58 @@
 | POST /admin/units/{id}/maintenance | Administrator | 201 - New maintenance record |
 | POST /admin/maintenance/{id}/close | Administrator | 200 - Closed maintenance record |
 
-## 2. 列表参数与返回字段
+## 2. List Parameters and Response Fields
 
-`GET /equipment-types`：可选 category_id、page（默认 1）、page_size（默认 20，最大 100）。
+`GET /equipment-types`: optional category_id, page (default 1) and page_size (default 20, maximum 100).
 
-`GET /units`：可选 type_id、location、status、start_at、end_at、page、page_size。location 为忽略大小写的字面包含匹配；`%`、`_` 不作为调用方通配符。status 为 ACTIVE / MAINTENANCE / RETIRED。
+`GET /units`: optional type_id, location, status, start_at, end_at, page and page_size. location uses case-insensitive literal substring matching; `%` and `_` are not treated as caller-supplied wildcards. status is ACTIVE / MAINTENANCE / RETIRED.
 
-start_at/end_at 必须成对、带时区且 start_at < end_at。带时间参数时只返回 ACTIVE 且区间无 RESERVED/BORROWED 重叠的实物。过去时段可查询；新建预约的“不能在过去”检查由 B 的创建接口执行。
+start_at/end_at must be supplied together, include a timezone, and satisfy start_at < end_at. With time parameters, only ACTIVE units without overlapping RESERVED/BORROWED intervals are returned. Past intervals can be queried; B's creation endpoint checks that new reservations do not start in the past.
 
-列表统一为：
+All lists use:
 
 ```json
 {"items": [], "total": 0, "page": 1, "page_size": 20}
 ```
 
-类型对象字段：type_id、category_id、category_name、name、model、description。
+Type object fields: type_id, category_id, category_name, name, model, description.
 
-实物对象字段：unit_id、type_id、type_name、model、category_id、category_name、asset_code、location、status、has_unreturned_loan。has_unreturned_loan 表示当前有未归还借用；未来时段仍可显示可约，但领取限制由 B 再检查。
+Unit object fields: unit_id, type_id, type_name, model, category_id, category_name, asset_code, location, status, has_unreturned_loan. has_unreturned_loan indicates an outstanding loan. Future intervals may still appear available, but B checks checkout restrictions again.
 
-## 3. 写入请求示例
+## 3. Write Request Examples
 
-下面编号仅举例，应取类型列表或新增响应中的实际编号。
+The IDs below are examples; use the actual IDs from the type list or creation response.
 
-新增类型：
+Create a type:
 
 ```json
-{"category_id":1,"name":"教学相机","model":"CLASS-CAM","description":"课程演示设备"}
+{"category_id":1,"name":"Teaching Camera","model":"CLASS-CAM","description":"Course demonstration equipment"}
 ```
 
-类型 PATCH 支持 category_id、name、model、description；description 可用 null 清空，其余字段不能为 null，空请求被拒绝。
+Type PATCH supports category_id, name, model and description. Set description to null to clear it; other fields cannot be null, and empty requests are rejected.
 
-新增实物：
+Create a unit:
 
 ```json
 {"type_id":1,"asset_code":"CLASS-CAM-010","location":"A101","status":"ACTIVE"}
 ```
 
-实物 PATCH 支持 type_id、asset_code、location；停用使用 `{"status":"RETIRED"}`。不能通过 PATCH 设置 ACTIVE 或 MAINTENANCE。
+Unit PATCH supports type_id, asset_code and location. Use `{"status":"RETIRED"}` to retire a unit. PATCH cannot set ACTIVE or MAINTENANCE.
 
-开始维护请求：
+Start maintenance request:
 
 ```json
-{"reason":"镜头检查"}
+{"reason":"Lens inspection"}
 ```
 
-维护响应字段：maintenance_id、unit_id、operator_id、started_at、ended_at、reason。开始时 ended_at 为 null。结束接口没有请求体，返回同一条记录且 ended_at 有值。
+Maintenance response fields: maintenance_id, unit_id, operator_id, started_at, ended_at, reason. ended_at is null at the start. The close endpoint requires no request body and returns the same record with ended_at set.
 
-所有写入都拒绝额外字段，例如伪造 operator_id 会得到 422。办理人由登录身份决定。
+All writes reject extra fields; for example, supplying a fabricated operator_id returns 422. The operator is determined by the authenticated identity.
 
-## 4. 错误合同
+## 4. Error Contract
 
 ```json
-{"code":"UNIT_HAS_ACTIVE_RESERVATION","message":"设备仍有尚未结束的预约，请先处理预约"}
+{"code":"UNIT_HAS_ACTIVE_RESERVATION","message":"The unit still has reservations that have not ended. Handle them first"}
 ```
 
 | HTTP | Common code | Meaning |
@@ -87,4 +87,10 @@ start_at/end_at 必须成对、带时区且 start_at < end_at。带时间参数�
 | 503 | DATABASE_UNAVAILABLE | Database connection or execution is unavailable |
 | 500 | INTERNAL_ERROR | Unexpected failure; the transaction is rolled back |
 
-VALIDATION_ERROR 可额外返回 errors 列表，含 loc、message、type；不回传输入密码、token 或数据库原始错误。
+VALIDATION_ERROR may also return an errors list containing loc, message and type. Input passwords, tokens and raw database errors are not returned.
+## Administrator form lookups
+
+- `GET /admin/equipment-categories?page=1&page_size=20` returns a paginated list of existing `category_id` and `name` pairs.
+- `GET /admin/units/{id}/maintenance/current` returns the open maintenance record for an existing unit, or JSON `null` when none is open. An unknown asset ID returns `404 UNIT_NOT_FOUND`. Use the returned `maintenance_id` to close the record.
+
+Both lookups require an administrator bearer token.

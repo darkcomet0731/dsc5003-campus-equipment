@@ -65,6 +65,11 @@ class MaintenanceCreate(InputModel):
     reason: Reason
 
 
+class CategoryRead(BaseModel):
+    category_id: int
+    name: str
+
+
 class TypeRead(BaseModel):
     type_id: int
     category_id: int

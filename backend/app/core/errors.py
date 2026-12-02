@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -34,9 +36,22 @@ def database_error(error: DBAPIError) -> AppError:
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def unexpected_error_handler(request: Request, error: Exception):
+        request_id = getattr(request.state, 'request_id', '')
+        logging.getLogger('app.errors').error('Unhandled %s request_id=%s',
+            type(error).__name__, request_id)
+        headers = {'X-Request-ID': request_id}
+        # Starlette's outer ServerErrorMiddleware renders this response after
+        # user CORS middleware has unwound. Apply the same allowlist to 500s.
+        origin = request.headers.get('origin')
+        allowed = request.app.state.settings.cors_origins
+        if origin and (origin in allowed or '*' in allowed):
+            headers.update({
+                'Access-Control-Allow-Origin': '*' if '*' in allowed else origin,
+                'Access-Control-Expose-Headers': 'X-Request-ID', 'Vary': 'Origin',
+            })
         return JSONResponse(status_code=500, content={
             'code': 'INTERNAL_ERROR', 'message': '服务器内部错误'
-        })
+        }, headers=headers)
 
     @app.exception_handler(AppError)
     async def app_error_handler(request: Request, error: AppError):

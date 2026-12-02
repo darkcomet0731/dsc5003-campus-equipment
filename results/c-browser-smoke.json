@@ -1,0 +1,33 @@
+{
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "checks": [
+    "Administrator creates and edits an equipment type",
+    "Administrator creates and edits physical units",
+    "Maintenance survives a full browser reload and can be ended",
+    "Active reservation blocks maintenance and shows the server reason",
+    "Administrator retires an eligible unit",
+    "Student filters by equipment type, location and a Shanghai time window",
+    "Concurrent booking produces a 409 and refreshes occupied slots and results",
+    "Student creates, filters and cancels a reservation, with actual loan times in history",
+    "Invalid time range marks the affected form field",
+    "Expired or invalid authentication returns to sign-in",
+    "Administrator checks out and returns a reservation, and the student sees both timestamps at a mobile viewport",
+    "A missing equipment response clears loading and allows a return to the catalog (HTTP response injected)"
+  ],
+  "expectedHttpErrors": [
+    {
+      "status": 409,
+      "path": "/admin/units/1/maintenance"
+    },
+    {
+      "status": 409,
+      "path": "/reservations"
+    },
+    {
+      "status": 401,
+      "path": "/reservations/me"
+    }
+  ],
+  "pageErrors": [],
+  "mobileViewport": "390x844"
+}

@@ -1,0 +1,26 @@
+{
+  "profile": "small",
+  "seed": 42,
+  "users": 100,
+  "types": 9,
+  "units": 20,
+  "reservations": 1000,
+  "loans": 767,
+  "maintenance": 1,
+  "overdue_expected": 4,
+  "checks": {
+    "slot_overlap": 0,
+    "borrowed_without_open_loan": 0,
+    "return_before_pickup": 0
+  },
+  "operational_audit": {
+    "maintenance_status_mismatch": 0,
+    "multiple_unreturned_loans_per_unit": 0,
+    "non_admin_operator": 0,
+    "non_student_borrower": 0,
+    "overlapping_active_reservations": 0,
+    "pickup_outside_reservation_window": 0,
+    "reservation_loan_state_mismatch": 0,
+    "unavailable_unit_has_live_commitment": 0
+  }
+}

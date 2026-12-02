@@ -1,0 +1,95 @@
+{
+  "observed_utc": "2026-12-02T07:20:35.676181+00:00",
+  "comparisons": [
+    {
+      "fixture": "demo database after HTTP workflow",
+      "as_of": "2026-12-02T07:20:35.676181+00:00",
+      "range": [
+        "2026-01-01T00:00:00+08:00",
+        "2027-01-01T00:00:00+08:00"
+      ],
+      "matching_independent_sql": true,
+      "authorization_statuses": {
+        "no_token": 401,
+        "student": 403,
+        "admin": 200
+      },
+      "input_validation_statuses": {
+        "naive_datetime": 422,
+        "reversed_monthly": 422,
+        "reversed_popular": 422
+      },
+      "months": {
+        "2026-01": 0,
+        "2026-02": 0,
+        "2026-03": 0,
+        "2026-04": 0,
+        "2026-05": 0,
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 1,
+        "2026-12": 6
+      },
+      "top_five": [
+        {
+          "type": "教学相机",
+          "pickups": 4
+        }
+      ],
+      "overdue": 1
+    },
+    {
+      "fixture": "small synthetic analytics profile (seed 42)",
+      "as_of": "2026-12-02T07:20:35.676181+00:00",
+      "range": [
+        "2026-01-01T00:00:00+08:00",
+        "2026-07-01T00:00:00+08:00"
+      ],
+      "matching_independent_sql": true,
+      "authorization_statuses": {
+        "no_token": 401,
+        "student": 403,
+        "admin": 200
+      },
+      "input_validation_statuses": {
+        "naive_datetime": 422,
+        "reversed_monthly": 422,
+        "reversed_popular": 422
+      },
+      "months": {
+        "2026-01": 145,
+        "2026-02": 144,
+        "2026-03": 148,
+        "2026-04": 161,
+        "2026-05": 169,
+        "2026-06": 147
+      },
+      "top_five": [
+        {
+          "type": "录音笔",
+          "pickups": 124
+        },
+        {
+          "type": "运动相机",
+          "pickups": 123
+        },
+        {
+          "type": "单反相机",
+          "pickups": 113
+        },
+        {
+          "type": "便携音箱",
+          "pickups": 109
+        },
+        {
+          "type": "微单相机",
+          "pickups": 93
+        }
+      ],
+      "overdue": 147
+    }
+  ]
+}

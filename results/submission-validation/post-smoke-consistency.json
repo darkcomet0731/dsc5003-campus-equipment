@@ -1,0 +1,14 @@
+{
+  "postgres": "18.1",
+  "observed_utc": "2026-12-02T07:20:35.630572+00:00",
+  "violations": {
+    "maintenance_status_mismatch": 0,
+    "multiple_unreturned_loans_per_unit": 0,
+    "non_admin_operator": 0,
+    "non_student_borrower": 0,
+    "overlapping_active_reservations": 0,
+    "pickup_outside_reservation_window": 0,
+    "reservation_loan_state_mismatch": 0,
+    "unavailable_unit_has_live_commitment": 0
+  }
+}

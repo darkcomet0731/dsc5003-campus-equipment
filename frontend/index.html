@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campus equipment desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="topbar"><div class="brand"><span class="mark" aria-hidden="true">CE</span> Campus equipment desk</div><div id="profile" hidden><span id="identity"></span><button id="logout" class="secondary">Sign out</button></div></div></header>
+  <main>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="login" class="login">
+      <div class="intro"><p class="eyebrow">Campus equipment lending</p><h1>Equipment<br>reservations</h1><p>Find a camera or recorder, reserve a time, and track collection and return.</p></div>
+      <form id="login-form" class="panel"><h2>Sign in</h2><label>Campus email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form>
+    </section>
+    <div id="workspace" hidden>
+      <nav aria-label="Workspace">
+        <button id="catalog-tab" data-tab="catalog">Equipment</button>
+        <button id="history-tab" data-tab="history">My reservations</button>
+        <button id="admin-tab" data-tab="admin">Lending desk</button>
+        <button id="inventory-tab" data-tab="inventory">Equipment management</button>
+        <button id="stats-tab" data-tab="stats">Statistics</button>
+      </nav>
+      <p id="workspace-loading" class="quiet" role="status" hidden>Loading…</p>
+      <section id="catalog" hidden><div class="section-title"><p class="eyebrow">Equipment catalog</p><h1>Find equipment</h1></div>
+        <form id="time-window" class="filters">
+          <label><span id="catalog-type-label">Equipment type</span><select id="catalog-type" aria-labelledby="catalog-type-label"><option value="">All types</option></select></label>
+          <label>Location<input id="catalog-location" type="search" maxlength="120" placeholder="Any location"></label>
+          <label>Start · Shanghai time<input id="start-at" name="start_at" type="datetime-local" required></label>
+          <label>End · Shanghai time<input id="end-at" name="end_at" type="datetime-local" required></label>
+          <button type="submit" id="browse-units" class="secondary" formnovalidate>Browse inventory</button>
+          <button type="submit" id="search-units" class="primary">Check availability</button>
+        </form>
+        <div class="result-head"><h2 id="catalog-title">Inventory</h2><span id="catalog-count"></span></div><div id="units" class="unit-grid"></div><div class="pager" id="catalog-pager"></div>
+      </section>
+      <section id="history" hidden><div class="section-title"><p class="eyebrow">Student workspace</p><h1>My reservations</h1></div>
+        <div class="filters"><label>Reservation status<select id="history-status"></select></label></div>
+        <div id="history-rows"></div><div id="history-pager" class="pager"></div></section>
+      <section id="admin" hidden><div class="section-title"><p class="eyebrow">Staff workspace</p><h1>Lending desk</h1></div>
+        <div class="filters"><label>Reservation status<select id="desk-status"></select></label><button id="refresh-desk" class="secondary">Refresh list</button></div>
+        <div id="admin-rows"></div><div id="admin-pager" class="pager"></div></section>
+      <section id="inventory" hidden>
+        <div class="section-title"><p class="eyebrow">Staff workspace</p><h1>Equipment management</h1></div>
+        <div class="filters">
+          <label>Show<select id="inventory-view"><option value="units">Physical units</option><option value="types">Equipment types</option></select></label>
+          <button id="add-inventory" class="primary" type="button">Add physical unit</button>
+        </div>
+        <div id="inventory-rows"></div><div id="inventory-pager" class="pager"></div>
+      </section>
+      <section id="stats" hidden><div class="section-title"><p class="eyebrow">Staff workspace</p><h1>Lending statistics</h1></div>
+        <form id="stats-form" class="filters"><label>From · Shanghai date<input type="date" id="stats-from" required></label><label>Through · Shanghai date<input type="date" id="stats-to" required></label><button class="primary" type="submit">Run queries</button></form>
+        <div id="stats-results"></div></section>
+    </div>
+    <dialog id="item-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="dialog-close" type="button" class="secondary small">Close</button>
+      </div>
+      <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+      <div id="dialog-body"></div>
+    </dialog>
+  </main>
+</body>
+</html>
